@@ -31,7 +31,8 @@ public class TacoCloudApplication {
         repo.save(new Ingredient("JACK", "Monterrey Jack", Type.CHEESE));
         repo.save(new Ingredient("SLSA", "Salsa", Type.SAUCE));
         repo.save(new Ingredient("SRCR", "Sour Cream", Type.SAUCE));
-        
+        repo.save(new Ingredient("WSS", "Sawa", Type.DRINK));
+        repo.save(new Ingredient("COP", "Soeam", Type.DRINK));
       }
     };
   }
