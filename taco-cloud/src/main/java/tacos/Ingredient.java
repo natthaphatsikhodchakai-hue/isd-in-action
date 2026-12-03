@@ -19,7 +19,7 @@ public class Ingredient {
   private String id;
   private String name;
   private Type type;
-  private  BigDecimal price;
+  private BigDecimal price;
 
   public enum Type {
     WRAP, PROTEIN, VEGGIES, CHEESE, SAUCE, DRINK

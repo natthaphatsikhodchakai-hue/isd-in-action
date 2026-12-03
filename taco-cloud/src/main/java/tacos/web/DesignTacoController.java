@@ -3,6 +3,9 @@ package tacos.web;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.security.Principal;
+import tacos.User;
+import tacos.data.UserRepository;
 
 import jakarta.validation.Valid;
 
@@ -29,10 +32,13 @@ import tacos.data.IngredientRepository;
 public class DesignTacoController {
 
   private final IngredientRepository ingredientRepo;
+  private final UserRepository userRepo;
 
   public DesignTacoController(
-        IngredientRepository ingredientRepo) {
+      IngredientRepository ingredientRepo,
+      UserRepository userRepo) {
     this.ingredientRepo = ingredientRepo;
+    this.userRepo = userRepo;
   }
 
   @ModelAttribute
@@ -50,6 +56,11 @@ public class DesignTacoController {
   @ModelAttribute(name = "tacoOrder")
   public TacoOrder order() {
     return new TacoOrder();
+  }
+
+  @ModelAttribute("user")
+  public User user(Principal principal) {
+    return userRepo.findByUsername(principal.getName());
   }
 
   @ModelAttribute(name = "taco")
@@ -74,7 +85,7 @@ public class DesignTacoController {
     tacoOrder.addTaco(taco);
     log.info("Taco submitted: {}", taco);
 
-    return "redirect:/orders/current";
+    return "redirect:/cart";
   }
 
   private Iterable<Ingredient> filterByType(
